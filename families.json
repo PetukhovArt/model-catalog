@@ -5,7 +5,8 @@
     "id": "gpt-6.3-astra",
     "input": 8,
     "output": 40,
-    "vision": true
+    "vision": true,
+    "source": "openai/gpt-6.3-astra"
   },
   "sol": {
     "host": "codex",
@@ -13,7 +14,8 @@
     "id": "gpt-6.2-sol",
     "input": 2,
     "output": 10,
-    "vision": true
+    "vision": true,
+    "source": "openai/gpt-6.2-sol"
   },
   "terra": {
     "host": "codex",
@@ -21,7 +23,8 @@
     "id": "gpt-6.1-terra",
     "input": 1,
     "output": 5,
-    "vision": true
+    "vision": true,
+    "source": "openai/gpt-6.1-terra"
   },
   "luna": {
     "host": "codex",
@@ -29,7 +32,8 @@
     "id": "gpt-6-luna",
     "input": 0.1,
     "output": 0.5,
-    "vision": true
+    "vision": true,
+    "source": "openai/gpt-6-luna"
   },
   "fable": {
     "host": "claude",
@@ -37,7 +41,8 @@
     "id": "fable",
     "input": 8,
     "output": 40,
-    "vision": true
+    "vision": true,
+    "source": "anthropic/claude-fable-5.2"
   },
   "opus": {
     "host": "claude",
@@ -45,7 +50,8 @@
     "id": "opus",
     "input": 4,
     "output": 20,
-    "vision": true
+    "vision": true,
+    "source": "anthropic/claude-opus-5.5"
   },
   "sonnet": {
     "host": "claude",
@@ -53,7 +59,8 @@
     "id": "sonnet",
     "input": 2,
     "output": 10,
-    "vision": true
+    "vision": true,
+    "source": "anthropic/claude-sonnet-5.5"
   },
   "haiku": {
     "host": "claude",
@@ -61,7 +68,8 @@
     "id": "haiku",
     "input": 0.1,
     "output": 0.5,
-    "vision": true
+    "vision": true,
+    "source": "anthropic/claude-haiku-5.5"
   },
   "neon": {
     "host": "agy",
@@ -69,7 +77,8 @@
     "id": "gemini-4-neon",
     "input": 3,
     "output": 15,
-    "vision": true
+    "vision": true,
+    "source": "google/gemini-4-neon"
   },
   "carbon": {
     "host": "agy",
@@ -77,7 +86,8 @@
     "id": "gemini-4-carbon",
     "input": 4,
     "output": 20,
-    "vision": true
+    "vision": true,
+    "source": "google/gemini-4-carbon"
   },
   "hydrogen": {
     "host": "agy",
@@ -85,6 +95,7 @@
     "id": "gemini-4-hydrogen",
     "input": 1.5,
     "output": 7.5,
-    "vision": true
+    "vision": true,
+    "source": "google/gemini-4-hydrogen"
   }
 }
