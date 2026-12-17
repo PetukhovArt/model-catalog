@@ -1,0 +1,32 @@
+name: Refresh catalog
+on:
+  schedule:
+    - cron: '15 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node update.mjs --refresh && node test.mjs
+      - name: Propose snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions[bot]@users.noreply.github.com
+          git switch -c automation/catalog
+          git add families.json README.md unclassified.json
+          git diff --cached --quiet && exit 0
+          git commit -m 'chore: refresh model prices and capabilities'
+          git fetch origin '+refs/heads/*:refs/remotes/origin/*'
+          git push --force-with-lease origin HEAD:automation/catalog
+          if [ -z "$(gh pr list --head automation/catalog --json number --jq '.[].number')" ]; then
+            gh pr create --head automation/catalog --base main --title 'Refresh model catalog' --body 'Verify listed prices, vision support, and new family classifications before merging.'
+          fi
