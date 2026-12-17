@@ -3,6 +3,7 @@
 Select a model locally with Node 22 or later. Run `node select.mjs codex pro medium` or `node select.mjs agy balanced high --vision`.
 Codex and Antigravity list visible models. Claude uses native aliases. A missing CLI falls back to this snapshot. No automatic promotion to Max.
 Set `~/.config/model-catalog/overrides.json` or MODEL_CATALOG_CONFIG to a JSON file such as `{"overrides":{"codex":{"balanced":"sol"}}}`. Values are family names or pinned IDs.
+Any host can supply a local inventory under `inventories` in the same file. Each host key maps to an array of objects with id, tier, optional efforts, vision, recommended and stable. A supplied inventory replaces discovery. For example `{"inventories":{"custom":[{"id":"local/solver","tier":"pro","efforts":["medium","high"],"vision":true}]}}`. Unknown families require a tier or pin. No credentials or commands belong in this file.
 
 ## Families
 
